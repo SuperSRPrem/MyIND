@@ -145,7 +145,8 @@ def display_grouped_results(grouped_results):
 if __name__ == "__main__":
     prefix = "India News"
     suffix = "2025"
-    terms = [
+    terms = ["Politics", "Crime", "Accident"]
+    '''terms = [
         "Politics",
         "Business",
         "Technology",
@@ -166,11 +167,10 @@ if __name__ == "__main__":
         "Defense",
         "Elections",
         "Social Issues"
-    ]
+    ]'''
 
     queries = build_queries(terms, prefix, suffix)
     grouped_videos = search_youtube_news(queries, limit=500, filters=filters)
 
     display_grouped_results(grouped_videos)
     #h
-
