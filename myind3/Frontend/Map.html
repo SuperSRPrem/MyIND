@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MyIND</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://unpkg.com/maplibre-gl@2.4.0/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/@turf/turf@6.5.0/turf.min.js"></script>
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; background: black; overflow: hidden; }
+    #map { position: absolute; top: 0; bottom: 0; left: 0; right: 0; }
+
+    .blue-tint {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background:
+        radial-gradient(circle at center, rgba(0, 240, 255, 0.07), transparent 70%),
+        rgba(0, 240, 255, 0.03);
+      mix-blend-mode: screen;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hud-text {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      color: #00f0ff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 18px;
+      text-shadow: 0 0 8px #00f0ff;
+      z-index: 3;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap');
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div class="blue-tint"></div>
+  <div class="hud-text">INDIA LIVE ZONES</div>
+
+  <script src="https://unpkg.com/maplibre-gl@2.4.0/dist/maplibre-gl.js"></script>
+  <script>
+    class SciFiMap {
+      constructor(containerId) 
+      {
+
+        
+        this.map = new maplibregl.Map({
+          container: containerId,
+          style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
+          center: [78.9629, 20.5937],
+          zoom: 4.2,
+          pitch: 60,
+          bearing: 0
+          
+          
+        });
+
+        this.coordinates = [];
+        this.lineId = 'drawn-line';
+
+        this.map.on('load', () => {
+          this.addIndiaBorders();
+          // this.addSVGMarker([77.5946, 12.9716], 'marker.svg');
+          
+
+          this.initInteractiveDraw();
+          this.listenForEscape();
+          this.loadNewsMarkers();
+
+          
+          const startCoords = [77.5946, 12.9716]; // Bangalore
+          this.addSVGMarker(startCoords, 'marker.svg');  
+          this.coordinates.push(startCoords);
+        });
+
+        this.markers = [];
+      }
+      
+        initInteractiveDraw() 
+        {
+          this.map.on('contextmenu', (e) => {
+            const coords = [e.lngLat.lng, e.lngLat.lat];
+            
+            this.addSVGMarker(coords, 'marker.svg');        // drop pin
+            this.coordinates.push(coords);                  // store coordinate
+            this.drawLine();                                // draw line + show distance
+          });
+        }
+
+      addIndiaBorders() {
+        this.map.addSource('india-border', {
+          type: 'geojson',
+          data: 'https://raw.githubusercontent.com/Ranjith-K-21/india-state-taluk-geojson_data/main/gadm41_IND_0.json'
+        });
+
+        this.map.addLayer({
+          id: 'india-border',
+          type: 'line',
+          source: 'india-border',
+          paint: {
+            'line-color': '#00f0ff',
+            'line-width': 2,
+            'line-blur': 4,
+            'line-opacity': 0.15
+          },
+          layout: {
+            'line-cap': 'round',
+            'line-join': 'round'
+          }
+        });
+      }
+
+      addSVGMarker(coords, svgUrl) {
+        const el = document.createElement('div');
+        el.style.width = '40px';
+        el.style.height = '40px';
+        el.style.backgroundImage = `url('${svgUrl}')`;
+        el.style.backgroundSize = 'contain';
+        el.style.backgroundRepeat = 'no-repeat';
+        el.style.filter = 'drop-shadow(0 0 6px #00f0ff)';
+
+        const marker = new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat(coords).addTo(this.map);
+        this.markers.push(marker); 
+
+      }
+
+      // initPolylineDraw() {
+      //   this.map.on('click', (e) => {
+      //     this.coordinates.push([e.lngLat.lng, e.lngLat.lat]);
+      //     this.drawLine();
+          
+      //   });
+      // }
+
+      drawLine() {
+        const lineData = {
+          type: 'Feature',
+          geometry: {
+            type: 'LineString',
+            coordinates: this.coordinates
+          }
+        };
+
+        const lineFeature = {
+          type: 'Feature',
+          geometry: 
+          {
+            type: 'LineString',
+            coordinates: this.coordinates
+          }
+        };
+
+        const distanceInKm = turf.length(lineFeature, { units: 'kilometers' }).toFixed(2); // e.g. 12.34
+        this.displayDistance(distanceInKm);
+
+
+        if (!this.map.getSource(this.lineId)) {
+          this.map.addSource(this.lineId, { type: 'geojson', data: lineData });
+          this.map.addLayer({
+            id: this.lineId,
+            type: 'line',
+            source: this.lineId,
+            paint: {
+              'line-color': '#00f0ff',
+              'line-width': 3,
+              'line-blur': 1,
+              'line-opacity': 0.8
+            }
+          });
+        } else {
+          this.map.getSource(this.lineId).setData(lineData);
+        }
+      }
+      
+      listenForEscape() {
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            this.resetPolyline();
+          }
+        });
+      }
+
+      resetPolyline() 
+      {
+        this.coordinates = [];
+
+        if (this.map.getSource(this.lineId)) {
+          this.map.getSource(this.lineId).setData({
+            type: 'Feature',
+            geometry: { type: 'LineString', coordinates: [] }
+          });
+        }
+
+        this.markers.forEach(marker => marker.remove());
+        this.markers = [];
+
+        const existing = document.getElementById('distance-display');
+        if (existing) existing.textContent = '';
+      }
+
+      displayDistance(km) 
+      {
+          let existing = document.getElementById('distance-display');
+          if (!existing) 
+          {
+            existing = document.createElement('div');
+            existing.id = 'distance-display';
+            existing.style.position = 'absolute';
+            existing.style.bottom = '20px';
+            existing.style.left = '20px';
+            existing.style.color = '#00f0ff';
+            existing.style.fontFamily = 'Orbitron, sans-serif';
+            existing.style.fontSize = '16px';
+            existing.style.textShadow = '0 0 6px #00f0ff';
+            existing.style.zIndex = '4';
+            document.body.appendChild(existing);
+          }
+          existing.textContent = `Distance: ${km} km`;
+      }
+
+      
+
+      loadNewsMarkers() 
+      {
+        fetch('geo_news.json')
+          .then(response => response.json())
+          .then(data => {
+            data.forEach(item => {
+              const el = document.createElement('div');
+              el.style.width = '28px';
+              el.style.height = '28px';
+              el.style.backgroundImage = `url('TemporaryIcon.png')`;
+              el.style.backgroundSize = 'contain';
+              el.style.backgroundRepeat = 'no-repeat';
+              el.style.cursor = 'pointer';
+
+              const popup = new maplibregl.Popup({ offset: 25 }).setHTML(
+                `<strong>${item.title}</strong><br><em>${item.place}</em>`
+              );
+
+              new maplibregl.Marker(el)
+                .setLngLat([item.lon, item.lat])
+                .setPopup(popup)
+                .addTo(this.map);
+      });
+    })
+    .catch(err => console.error("Failed to load news:", err));
+}
+
+    }
+
+    new SciFiMap('map');
+  </script>
+</body>
+</html>
