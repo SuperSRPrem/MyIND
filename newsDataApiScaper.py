@@ -50,9 +50,13 @@ class NewsDataScraper:
 
 # Example usage
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
+api_id = os.getenv("NEWS_API_P")
 
 if __name__ == "__main__":
-    scraper = NewsDataScraper(api_key="pub_10cda6cfcaf64485b59ceaa28c99329f")
+    scraper = NewsDataScraper(api_key=api_id)
 
     terms = ["Politics", "Crime", "Accident"]
     filename = "india_news.json"
