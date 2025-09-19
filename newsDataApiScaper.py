@@ -59,7 +59,7 @@ if __name__ == "__main__":
     scraper = NewsDataScraper(api_key=api_id)
 
     terms = ["Politics", "Crime", "Accident"]
-    filename = "india_news.json"
+    filename = "newsapi_news.json"
 
     for term in terms:
         raw_articles = scraper.fetch_news(query=term)

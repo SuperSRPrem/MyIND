@@ -1,2 +1,6 @@
 .env
 *.session
+india_news.json
+youtube_news.json
+telegram_news.json
+newsapi_news.json

@@ -178,5 +178,6 @@ if __name__ == "__main__":
             v["search_term"] = q
         all_videos.extend(vids)
 
+    filename = "youtube_news.json"
     normalized = scraper.normalize(all_videos)
-    scraper.save_to_file(normalized, "youtube_news.json")
+    scraper.save_to_file(normalized, filename)
