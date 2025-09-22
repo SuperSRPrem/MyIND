@@ -1,28 +1,24 @@
 [
   {
-    "id": 22,
-    "channel_id": "testdemoOS",
-    "channel_username": "testdemoOS",
-    "date": "2025-09-22 08:55:49+00:00",
-    "text": "Delhi weather: Warm temperatures, no rain expected; AQI remains moderate",
-    "category": "Weather",
-    "geotagged": {
-      "locations": "Delhi",
-      "latitude": 28.6517178,
-      "longitude": 77.2219388
-    }
+    "id": 3,
+    "title": "Floods in Mumbai",
+    "category": "Disasters",
+    "location": "Mumbai",
+    "latitude": 18.9733536,
+    "longitude": 72.82810491917377,
+    "source": "unknown",
+    "description": "Floods in Mumbai",
+    "date_published": ""
   },
   {
-    "id": 23,
-    "channel_id": "testdemoOS",
-    "channel_username": "testdemoOS",
-    "date": "2025-09-22 08:58:02+00:00",
-    "text": "Delhi weather: Warm temperatures, no rain expected; AQI remains moderate",
-    "category": "Weather",
-    "geotagged": {
-      "locations": "Delhi",
-      "latitude": 28.6517178,
-      "longitude": 77.2219388
-    }
+    "id": 4,
+    "title": "Some news happened in Chennai",
+    "category": "Category",
+    "location": "Chennai",
+    "latitude": 13.0836939,
+    "longitude": 80.270186,
+    "source": "unknown",
+    "description": "Some news happened in Chennai",
+    "date_published": ""
   }
 ]
