@@ -106,7 +106,7 @@ class BotScraper:
             if self.first_time_flags.get(msg["channel_id"], True):
                 self.first_time_flags[msg["channel_id"]] = False
                 self.save_flags()
-            print(f"👂 {self.name} captured new message from {msg['channel']}")
+            print(f"👂 {self.name} captured new message from {msg['channel_username']}")
 
     async def run(self):
         for channel in self.channels:
