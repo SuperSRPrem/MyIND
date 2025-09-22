@@ -1,0 +1,185 @@
+[
+  {
+    "id": 19,
+    "channel_id": "testdemoOS",
+    "channel_username": "t.me/testdemoOS",
+    "date": "2025-09-22 08:41:58+00:00",
+    "text": "Guduvancheri fire accident",
+    "category": "Disasters",
+    "geotagged": {
+      "locations": "Guduvancheri",
+      "latitude": 12.8452303,
+      "longitude": 80.0576503
+    }
+  },
+  {
+    "id": 18,
+    "channel_id": "testdemoOS",
+    "channel_username": "t.me/testdemoOS",
+    "date": "2025-09-22 08:39:37+00:00",
+    "text": "Breaking news Delhi in pollution",
+    "category": "Disasters",
+    "geotagged": {
+      "locations": "Delhi",
+      "latitude": 28.6517178,
+      "longitude": 77.2219388
+    }
+  },
+  {
+    "id": 17,
+    "channel_id": "testdemoOS",
+    "channel_username": "t.me/testdemoOS",
+    "date": "2025-09-22 08:36:07+00:00",
+    "text": "Breaking news Delhi in pollution",
+    "category": "Disasters",
+    "geotagged": {
+      "locations": "Delhi",
+      "latitude": 28.6517178,
+      "longitude": 77.2219388
+    }
+  },
+  {
+    "id": 16,
+    "channel_id": "testdemoOS",
+    "channel_username": "t.me/testdemoOS",
+    "date": "2025-09-22 08:34:57+00:00",
+    "text": "Listening??",
+    "category": "unknown",
+    "geotagged": null
+  },
+  {
+    "id": 15,
+    "channel_id": "testdemoOS",
+    "channel_username": "t.me/testdemoOS",
+    "date": "2025-09-22 08:32:28+00:00",
+    "text": "Hi",
+    "category": "unknown",
+    "geotagged": null
+  },
+  {
+    "id": 14,
+    "channel_id": "testdemoOS",
+    "channel_username": "t.me/testdemoOS",
+    "date": "2025-09-22 08:32:11+00:00",
+    "text": "Hi",
+    "category": "unknown",
+    "geotagged": null
+  },
+  {
+    "id": 13,
+    "channel_id": "testdemoOS",
+    "channel_username": "t.me/testdemoOS",
+    "date": "2025-09-20 17:04:20+00:00",
+    "text": "Cryptocurrency Volatility Hits – Bitcoin-linked stocks fell 8% following market-wide crypto",
+    "category": "turbulence.",
+    "geotagged": null
+  },
+  {
+    "id": 12,
+    "channel_id": "testdemoOS",
+    "channel_username": "t.me/testdemoOS",
+    "date": "2025-09-20 17:04:10+00:00",
+    "text": "Banking Merger Approved – Two major banks announced a merger that could reshape the industry, prompting a 5% spike in both",
+    "category": "stocks.",
+    "geotagged": null
+  },
+  {
+    "id": 11,
+    "channel_id": "testdemoOS",
+    "channel_username": "t.me/testdemoOS",
+    "date": "2025-09-20 17:04:04+00:00",
+    "text": "Retailer Quarterly Boom – A popular online retailer reported record quarterly earnings, sending its stock soaring",
+    "category": "12%.",
+    "geotagged": null
+  },
+  {
+    "id": 10,
+    "channel_id": "testdemoOS",
+    "channel_username": "t.me/testdemoOS",
+    "date": "2025-09-20 17:03:54+00:00",
+    "text": "Energy Sector Wobbles – Oil company stocks dropped 4% amid reports of unexpected global oil supply",
+    "category": "increases.",
+    "geotagged": null
+  },
+  {
+    "id": 9,
+    "channel_id": "testdemoOS",
+    "channel_username": "t.me/testdemoOS",
+    "date": "2025-09-20 17:03:46+00:00",
+    "text": "Tech Giant Shares Surge – A leading tech company saw a 7% jump in its stock price after announcing a breakthrough in AI chip",
+    "category": "development.",
+    "geotagged": null
+  },
+  {
+    "id": 8,
+    "channel_id": "testdemoOS",
+    "channel_username": "t.me/testdemoOS",
+    "date": "2025-09-20 16:48:37+00:00",
+    "text": "hi",
+    "category": "guys",
+    "geotagged": null
+  },
+  {
+    "id": 7,
+    "channel_id": "testdemoOS",
+    "channel_username": "t.me/testdemoOS",
+    "date": "2025-09-20 16:45:40+00:00",
+    "text": "/killall",
+    "category": "unknown",
+    "geotagged": null
+  },
+  {
+    "id": 6,
+    "channel_id": "testdemoOS",
+    "channel_username": "t.me/testdemoOS",
+    "date": "2025-09-20 16:38:40+00:00",
+    "text": "dwwdwd",
+    "category": "unknown",
+    "geotagged": null
+  },
+  {
+    "id": 5,
+    "channel_id": "testdemoOS",
+    "channel_username": "t.me/testdemoOS",
+    "date": "2025-09-20 16:28:20+00:00",
+    "text": "NEW MESSAGE",
+    "category": "!!!!",
+    "geotagged": null
+  },
+  {
+    "id": 4,
+    "channel_id": "testdemoOS",
+    "channel_username": "t.me/testdemoOS",
+    "date": "2025-09-20 16:27:58+00:00",
+    "text": "So this shi gets captured and put into JSON somehow like Magic",
+    "category": "XD",
+    "geotagged": null
+  },
+  {
+    "id": 3,
+    "channel_id": "testdemoOS",
+    "channel_username": "t.me/testdemoOS",
+    "date": "2025-09-20 16:19:42+00:00",
+    "text": "WTF did it actually",
+    "category": "capture??",
+    "geotagged": null
+  },
+  {
+    "id": 2,
+    "channel_id": "testdemoOS",
+    "channel_username": "t.me/testdemoOS",
+    "date": "2025-09-20 16:19:29+00:00",
+    "text": "hi",
+    "category": "unknown",
+    "geotagged": null
+  },
+  {
+    "id": 1,
+    "channel_id": "testdemoOS",
+    "channel_username": "t.me/testdemoOS",
+    "date": "2025-09-20 16:17:30+00:00",
+    "text": "[No text",
+    "category": "content]",
+    "geotagged": null
+  }
+]
