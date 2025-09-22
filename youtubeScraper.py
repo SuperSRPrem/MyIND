@@ -80,8 +80,8 @@ class YouTubeNewsScraper:
         filters = [
             self.no_shorts,
             self.is_trusted_channel,
-            self.has_valid_view_count,
-            self.is_ascii,
+            #self.has_valid_view_count,
+            #self.is_ascii,
             self.published_within_days
         ]
         return all(f(video) for f in filters)
@@ -166,7 +166,7 @@ if __name__ == "__main__":
 
     prefix = "India News"
     suffix = "2025"
-    terms = ["murder"]
+    terms = ["murder","kidnapping"]
     queries = [f"{prefix} {term} {suffix}" for term in terms]
 
     grouped_videos = scraper.fetch_videos(queries, limit=200)

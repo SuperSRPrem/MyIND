@@ -1,7 +1,7 @@
 import requests
 import json
 from typing import List, Dict
-
+import time
 
 class NewsDataScraper:
     def __init__(self, api_key: str, country: str = "in", language: str = "en"):
@@ -58,10 +58,23 @@ api_id = os.getenv("NEWS_API_P")
 if __name__ == "__main__":
     scraper = NewsDataScraper(api_key=api_id)
 
-    terms = ["Politics", "Crime", "Accident"]
+    terms = [
+        "Politics",
+        "Weather",
+        "Crime",
+        "Accidents",
+        "Disasters",
+        "Health",
+        "Society",
+        "Sports",
+        "Technology",
+        "Culture"
+    ]
+
     filename = "newsapi_news.json"
 
     for term in terms:
+        time.sleep(5)
         raw_articles = scraper.fetch_news(query=term)
         cleaned_articles = scraper.normalize(raw_articles)
 
@@ -80,3 +93,5 @@ if __name__ == "__main__":
 
         # Step 3: Save back
         scraper.save_to_file(existing, filename)
+
+        time.sleep(1.2)
