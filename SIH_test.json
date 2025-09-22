@@ -1,0 +1,16 @@
+[
+  {
+    "id": 22,
+    "channel_id": "testdemoOS",
+    "channel_username": "testdemoOS",
+    "date": "2025-09-22 08:55:49+00:00",
+    "text": "Delhi weather: Warm temperatures, no rain expected; AQI remains moderate | Weather"
+  },
+  {
+    "id": 23,
+    "channel_id": "testdemoOS",
+    "channel_username": "testdemoOS",
+    "date": "2025-09-22 08:58:02+00:00",
+    "text": "Delhi weather: Warm temperatures, no rain expected; AQI remains moderate | Weather"
+  }
+]
